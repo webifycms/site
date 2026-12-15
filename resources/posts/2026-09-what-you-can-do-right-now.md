@@ -3,6 +3,7 @@ title: "WebifyCMS Alpha — What You Can Do Right Now"
 slug: webifycms-alpha-what-you-can-do-right-now
 date: "2026-09-20"
 category: "Guide"
+author: 1
 ---
 
 # WebifyCMS Alpha — What You Can Do Right Now

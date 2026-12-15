@@ -23,6 +23,15 @@ use Webify\Base\Application\Service\ConfigInterface;
  * Scans the posts directory for .md files, parses front matter,
  * generates excerpts, and returns a sorted index array.
  *
+ * The optional "author" field is an author ID resolved from
+ * resources/authors.json. Posts without it keep the WebifyCMS fallback.
+ *
+ * @phpstan-type Author array{
+ *     id: int,
+ *     name: string,
+ *     bio: string,
+ *     url: string,
+ * }
  * @phpstan-type PostMeta array{
  *     title: string,
  *     slug: string,
@@ -31,6 +40,9 @@ use Webify\Base\Application\Service\ConfigInterface;
  *     category: string,
  *     excerpt: string,
  *     file: string,
+ *     author: null|string,
+ *     authorUrl: null|string,
+ *     authorBio: null|string,
  * }
  */
 final readonly class PostIndexer
@@ -49,6 +61,13 @@ final readonly class PostIndexer
 	 * The maximum length of the excerpt.
 	 */
 	private const int EXCERPT_MAX_LENGTH = 155;
+
+	/**
+	 * The URL schemes allowed for an author link.
+	 *
+	 * @var list<string>
+	 */
+	private const array AUTHOR_URL_SCHEMES = ['http', 'https'];
 
 	/**
 	 * @var string the path to the posts directory
@@ -144,15 +163,19 @@ final readonly class PostIndexer
 		$slug    = $this->requireString($metadata['slug'], 'slug', $basename);
 		$date    = $this->requireString($metadata['date'], 'date', $basename);
 		$updated = $this->requireString($metadata['updated'] ?? $date, 'updated', $basename);
+		$author  = $this->resolveAuthor($metadata['author'] ?? null, $basename);
 
 		return [
-			'title'    => $title,
-			'slug'     => $slug,
-			'date'     => $date,
-			'updated'  => $updated,
-			'category' => $this->resolveCategory($metadata['category'] ?? null),
-			'excerpt'  => $this->generateExcerpt($body),
-			'file'     => $basename,
+			'title'     => $title,
+			'slug'      => $slug,
+			'date'      => $date,
+			'updated'   => $updated,
+			'category'  => $this->resolveCategory($metadata['category'] ?? null),
+			'excerpt'   => $this->generateExcerpt($body),
+			'file'      => $basename,
+			'author'    => $author['name'] ?? null,
+			'authorUrl' => $author['url'] ?? null,
+			'authorBio' => $author['bio'] ?? null,
 		];
 	}
 
@@ -171,6 +194,156 @@ final readonly class PostIndexer
 		}
 
 		return $value;
+	}
+
+	/**
+	 * Resolves an author ID from front matter to an author record.
+	 *
+	 * @return null|Author
+	 */
+	private function resolveAuthor(mixed $value, string $basename): ?array
+	{
+		if (null === $value) {
+			return null;
+		}
+
+		if (!is_int($value) || 1 > $value) {
+			throw new UnexpectedValueException(sprintf(
+				'Invalid front matter in "%s": "author" must be a positive integer ID, %s given.',
+				$basename,
+				get_debug_type($value),
+			));
+		}
+
+		$authors = $this->loadAuthors();
+		$author  = $authors[$value] ?? null;
+
+		if (null === $author) {
+			throw new UnexpectedValueException(sprintf(
+				'Invalid front matter in "%s": unknown author ID %d.',
+				$basename,
+				$value,
+			));
+		}
+
+		return $author;
+	}
+
+	/**
+	 * Loads and validates authors from resources/authors.json.
+	 *
+	 * @return array<int, Author>
+	 */
+	private function loadAuthors(): array
+	{
+		$path = $this->config->basePath . '/resources/authors.json';
+
+		if (!file_exists($path)) {
+			throw new UnexpectedValueException(sprintf('Authors file not found: "%s".', $path));
+		}
+
+		$contents = file_get_contents($path);
+
+		if (false === $contents) {
+			throw new UnexpectedValueException(sprintf('Unable to read authors file: "%s".', $path));
+		}
+
+		$data = json_decode($contents, true);
+
+		if (!is_array($data)) {
+			throw new UnexpectedValueException(sprintf('Invalid authors file "%s": expected a JSON array.', $path));
+		}
+
+		$authors = [];
+
+		foreach ($data as $item) {
+			if (!is_array($item)) {
+				throw new UnexpectedValueException(sprintf(
+					'Invalid authors file "%s": each entry must be an object.',
+					$path,
+				));
+			}
+
+			$id = $item['id'] ?? null;
+
+			if (!is_int($id) || 1 > $id) {
+				throw new UnexpectedValueException(sprintf(
+					'Invalid authors file "%s": "id" must be a positive integer, %s given.',
+					$path,
+					get_debug_type($id),
+				));
+			}
+
+			if (isset($authors[$id])) {
+				throw new UnexpectedValueException(sprintf(
+					'Invalid authors file "%s": duplicate author ID %d.',
+					$path,
+					$id,
+				));
+			}
+
+			$name = $this->requireAuthorString($item['name'] ?? null, 'name', $id, $path);
+			$bio  = $this->requireAuthorString($item['bio'] ?? null, 'bio', $id, $path);
+			$url  = $this->requireAuthorString($item['url'] ?? null, 'url', $id, $path);
+			$url  = $this->requireHttpUrl($url, $id, $path);
+
+			$authors[$id] = [
+				'id'   => $id,
+				'name' => $name,
+				'bio'  => $bio,
+				'url'  => $url,
+			];
+		}
+
+		return $authors;
+	}
+
+	/**
+	 * Returns a required author field as a non-empty trimmed string.
+	 */
+	private function requireAuthorString(mixed $value, string $field, int $id, string $path): string
+	{
+		if (!is_string($value) || '' === trim($value)) {
+			throw new UnexpectedValueException(sprintf(
+				'Invalid authors file "%s": "%s" for author %d must be a non-empty string, %s given.',
+				$path,
+				$field,
+				$id,
+				get_debug_type($value),
+			));
+		}
+
+		return trim($value);
+	}
+
+	/**
+	 * Validates an author URL and returns it in its original form.
+	 */
+	private function requireHttpUrl(string $url, int $id, string $path): string
+	{
+		$validated = filter_var($url, FILTER_VALIDATE_URL);
+
+		if (false === $validated) {
+			throw new UnexpectedValueException(sprintf(
+				'Invalid authors file "%s": "url" for author %d must be a valid URL, "%s" given.',
+				$path,
+				$id,
+				$url,
+			));
+		}
+
+		$scheme = parse_url($validated, PHP_URL_SCHEME);
+
+		if (!is_string($scheme) || !in_array(strtolower($scheme), self::AUTHOR_URL_SCHEMES, true)) {
+			throw new UnexpectedValueException(sprintf(
+				'Invalid authors file "%s": "url" for author %d must use http or https, "%s" given.',
+				$path,
+				$id,
+				$url,
+			));
+		}
+
+		return $validated;
 	}
 
 	/**

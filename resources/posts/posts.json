@@ -1,12 +1,27 @@
 [
     {
+        "title": "Framework Dependencies Are Holding Back Your PHP Upgrades",
+        "slug": "framework-dependencies-are-holding-back-your-php-upgrades",
+        "date": "2026-12-15",
+        "updated": "2026-12-15",
+        "category": "Guide",
+        "excerpt": "Upgrading PHP should be a language upgrade. Too often, it becomes a framework migration: wait for a compatible release, change the APIs your business...",
+        "file": "2026-12-framework-dependencies-are-holding-back-your-php-upgrades.md",
+        "author": "Muhammad Shifreen",
+        "authorUrl": "https://mshifreen.com/",
+        "authorBio": "Muhammad Shifreen is a full-stack engineer working mainly in PHP. He has 14+ years of experience building web applications and is the project lead of WebifyCMS."
+    },
+    {
         "title": "WebifyCMS Dev Tools 1.3.0 — Cleaner Code, Branded Errors",
         "slug": "webifycms-dev-tools-1-3-0-cleaner-code-branded-errors",
         "date": "2026-11-19",
         "updated": "2026-11-19",
         "category": "Update",
         "excerpt": "We tagged version 1.3.0 of webifycms/dev-tools on 18 November 2026 — a release for the shared toolkit that keeps every WebifyCMS package honest, and a...",
-        "file": "2026-11-dev-tools-1-3-0.md"
+        "file": "2026-11-dev-tools-1-3-0.md",
+        "author": "Muhammad Shifreen",
+        "authorUrl": "https://mshifreen.com/",
+        "authorBio": "Muhammad Shifreen is a full-stack engineer working mainly in PHP. He has 14+ years of experience building web applications and is the project lead of WebifyCMS."
     },
     {
         "title": "WebifyCMS October Update — Infrastructure Work Underway",
@@ -15,7 +30,10 @@
         "updated": "2026-10-25",
         "category": "Update",
         "excerpt": "Development continues on the three pieces that unlock the first beta: ext-user infrastructure, the slot-based ext-admin panel, and the theme-canvas default theme. An honest look at what's done, what's in progress, and what's next.",
-        "file": "2026-10-three-pieces-moving-together.md"
+        "file": "2026-10-three-pieces-moving-together.md",
+        "author": "Muhammad Shifreen",
+        "authorUrl": "https://mshifreen.com/",
+        "authorBio": "Muhammad Shifreen is a full-stack engineer working mainly in PHP. He has 14+ years of experience building web applications and is the project lead of WebifyCMS."
     },
     {
         "title": "WebifyCMS Alpha — What You Can Do Right Now",
@@ -24,7 +42,10 @@
         "updated": "2026-09-20",
         "category": "Guide",
         "excerpt": "We have been quiet since the user extension update, but we have not been idle. The biggest piece of work since then is the website you are reading...",
-        "file": "2026-09-what-you-can-do-right-now.md"
+        "file": "2026-09-what-you-can-do-right-now.md",
+        "author": "Muhammad Shifreen",
+        "authorUrl": "https://mshifreen.com/",
+        "authorBio": "Muhammad Shifreen is a full-stack engineer working mainly in PHP. He has 14+ years of experience building web applications and is the project lead of WebifyCMS."
     },
     {
         "title": "WebifyCMS User Extension Update - Domain Complete, Infrastructure Next",
@@ -33,7 +54,10 @@
         "updated": "2026-08-05",
         "category": "Update",
         "excerpt": "Since the first alpha release, we have been hard at work on the three pieces that unlock the first beta: the ext-user extension, the slot-based admin...",
-        "file": "2026-08-user-extension-update.md"
+        "file": "2026-08-user-extension-update.md",
+        "author": "Muhammad Shifreen",
+        "authorUrl": "https://mshifreen.com/",
+        "authorBio": "Muhammad Shifreen is a full-stack engineer working mainly in PHP. He has 14+ years of experience building web applications and is the project lead of WebifyCMS."
     },
     {
         "title": "WebifyCMS First Alpha Release - The Bedrock",
@@ -42,7 +66,10 @@
         "updated": "2026-07-31",
         "category": "Announcement",
         "excerpt": "We are excited to announce the very first alpha release of WebifyCMS — version 0.1.0-alpha \"Bedrock\" is now available. This marks a major milestone for...",
-        "file": "2026-07-alpha-release.md"
+        "file": "2026-07-alpha-release.md",
+        "author": "Muhammad Shifreen",
+        "authorUrl": "https://mshifreen.com/",
+        "authorBio": "Muhammad Shifreen is a full-stack engineer working mainly in PHP. He has 14+ years of experience building web applications and is the project lead of WebifyCMS."
     },
     {
         "title": "WebifyCMS Logo Concept",
@@ -51,7 +78,10 @@
         "updated": "2026-06-25",
         "category": "Update",
         "excerpt": "The WebifyCMS logo combines a geometric hexagon mark with bold monospaced typography to communicate structure, clarity, and developer focus. The design...",
-        "file": "2026-06-logo-concept.md"
+        "file": "2026-06-logo-concept.md",
+        "author": "Muhammad Shifreen",
+        "authorUrl": "https://mshifreen.com/",
+        "authorBio": "Muhammad Shifreen is a full-stack engineer working mainly in PHP. He has 14+ years of experience building web applications and is the project lead of WebifyCMS."
     },
     {
         "title": "Introduction to WebifyCMS",
@@ -60,6 +90,9 @@
         "updated": "2026-06-17",
         "category": "Guide",
         "excerpt": "Summary: WebifyCMS is an open-source PHP application framework built from the ground up on Clean Architecture and Domain-Driven Design (DDD). It was...",
-        "file": "2026-06-introduction.md"
+        "file": "2026-06-introduction.md",
+        "author": "Muhammad Shifreen",
+        "authorUrl": "https://mshifreen.com/",
+        "authorBio": "Muhammad Shifreen is a full-stack engineer working mainly in PHP. He has 14+ years of experience building web applications and is the project lead of WebifyCMS."
     }
 ]

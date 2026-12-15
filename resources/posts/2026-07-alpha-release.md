@@ -4,6 +4,7 @@ slug: webifycms-first-alpha-release-the-bedrock
 date: '2026-07-10'
 updated: '2026-07-31'
 category: 'Announcement'
+author: 1
 ---
 
 # WebifyCMS First Alpha Release
