@@ -3,6 +3,7 @@ title: 'WebifyCMS Logo Concept'
 slug: webifycms-logo-concept
 date: '2026-06-25'
 category: 'Update'
+author: 1
 ---
 
 # WebifyCMS Logo — Concept & Design

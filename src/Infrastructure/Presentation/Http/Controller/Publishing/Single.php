@@ -64,15 +64,18 @@ final readonly class Single extends Base
 		return $this->render(
 			'post',
 			[
-				'title'    => $post['title'],
-				'slug'     => $post['slug'],
-				'date'     => $post['date'],
-				'updated'  => $post['updated'],
-				'category' => $post['category'],
-				'excerpt'  => $post['excerpt'],
-				'content'  => $post['html'],
-				'prev'     => $pagination['prev'],
-				'next'     => $pagination['next'],
+				'title'     => $post['title'],
+				'slug'      => $post['slug'],
+				'date'      => $post['date'],
+				'updated'   => $post['updated'],
+				'category'  => $post['category'],
+				'excerpt'   => $post['excerpt'],
+				'content'   => $post['html'],
+				'author'    => $post['author'] ?? null,
+				'authorUrl' => $post['authorUrl'] ?? null,
+				'authorBio' => $post['authorBio'] ?? null,
+				'prev'      => $pagination['prev'],
+				'next'      => $pagination['next'],
 			]
 		);
 	}

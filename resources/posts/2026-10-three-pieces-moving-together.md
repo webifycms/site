@@ -3,6 +3,7 @@ title: 'WebifyCMS October Update — Infrastructure Work Underway'
 slug: webifycms-october-update-infrastructure-underway
 date: '2026-10-25'
 category: 'Update'
+author: 1
 ---
 
 # WebifyCMS October Update — Infrastructure Work Underway

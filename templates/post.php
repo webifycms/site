@@ -8,6 +8,28 @@ use App\Infrastructure\Service\View;
  * @var View $view
  */
 ?>
+<?php
+	$author      = $view->data['author'] ?? null;
+	$authorUrl   = $view->data['authorUrl'] ?? null;
+	$authorBio   = $view->data['authorBio'] ?? null;
+	$authorIsSet = is_string($author) && '' !== $author;
+	$urlIsSet    = is_string($authorUrl) && '' !== $authorUrl;
+	$bioIsSet    = is_string($authorBio) && '' !== $authorBio;
+
+	$authorSchema = ['@type' => 'Organization', 'name' => 'WebifyCMS'];
+
+	if ($authorIsSet) {
+		$authorSchema = ['@type' => 'Person', 'name' => $author];
+
+		if ($urlIsSet) {
+			$authorSchema['url'] = $authorUrl;
+		}
+
+		if ($bioIsSet) {
+			$authorSchema['description'] = $authorBio;
+		}
+	}
+?>
 <?php $view->renderPartial('header'); ?>
 
 <article>
@@ -21,10 +43,7 @@ use App\Infrastructure\Service\View;
 		"dateModified": <?= json_encode($view->data['updated'], JSON_UNESCAPED_UNICODE); ?>,
 		"articleSection": <?= json_encode($view->data['category'], JSON_UNESCAPED_UNICODE); ?>,
 		"url": "<?= $view->url('/publishing/' . $view->data['slug']); ?>",
-		"author": {
-			"@type": "Organization",
-			"name": "WebifyCMS"
-		},
+		"author": <?= json_encode($authorSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>,
 		"publisher": {
 			"@type": "Organization",
 			"name": "WebifyCMS",
@@ -87,6 +106,25 @@ use App\Infrastructure\Service\View;
 	<div class="post-body">
 		<div class="post-body__inner reveal reveal--vis">
 			<div class="post-body__content"><?= $view->data['content']; ?></div>
+
+			<?php if ($authorIsSet): ?>
+				<aside class="post-author" aria-label="Author note">
+					<div class="post-author__identity">
+						<span class="post-author__label">Written by</span>
+						<?php if ($urlIsSet): ?>
+							<a class="post-author__name" href="<?= htmlspecialchars($authorUrl, ENT_QUOTES); ?>" target="_blank" rel="noopener">
+								<?= htmlspecialchars($author, ENT_QUOTES); ?>
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+							</a>
+						<?php else: ?>
+							<span class="post-author__name"><?= htmlspecialchars($author, ENT_QUOTES); ?></span>
+						<?php endif; ?>
+					</div>
+					<?php if ($bioIsSet): ?>
+						<p class="post-author__bio"><?= htmlspecialchars($authorBio, ENT_QUOTES); ?></p>
+					<?php endif; ?>
+				</aside>
+			<?php endif; ?>
 		</div>
 
 		<nav class="post-nav">
