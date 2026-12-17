@@ -295,45 +295,57 @@ use App\Infrastructure\Service\View;
 		<div class="reveal" style="text-align: center; margin-bottom: 48px">
 			<p class="label label--center">// Showcase</p>
 			<h2 class="title" style="margin-top: 14px">Built with <em>WebifyCMS</em></h2>
-			<p class="lead" style="margin: 14px auto 0">The website you're browsing right now is built with WebifyCMS &mdash; every page, post, and component.</p>
+			<p class="lead" style="margin: 14px auto 0">Real sites built with WebifyCMS &mdash; from the site you're browsing to the founder's personal corner of the web.</p>
 		</div>
 
-		<div class="showcase__card reveal">
-			<div class="showcase__browser-bar">
-				<span class="code-card__dot code-card__dot--r"></span>
-				<span class="code-card__dot code-card__dot--y"></span>
-				<span class="code-card__dot code-card__dot--g"></span>
-				<span class="showcase__url">webifycms.com</span>
-				<span class="showcase__lock">
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="12" height="12">
-						<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-						<path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-					</svg>
-				</span>
-			</div>
-			<div class="showcase__body">
-				<div class="showcase__mockup-nav">
-					<span class="showcase__mockup-logo">&loz; WebifyCMS</span>
-					<span class="showcase__mockup-links">
-						<span>Features</span>
-						<span>Roadmap</span>
-						<span>Install</span>
-						<span>Extensions</span>
-						<span>Docs</span>
+		<div class="showcase__grid">
+			<a href="<?= $view->url('/'); ?>" class="showcase__card reveal">
+				<div class="showcase__browser-bar">
+					<span class="code-card__dot code-card__dot--r"></span>
+					<span class="code-card__dot code-card__dot--y"></span>
+					<span class="code-card__dot code-card__dot--g"></span>
+					<span class="showcase__url">webifycms.com</span>
+					<span class="showcase__lock">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="12" height="12">
+							<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+							<path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+						</svg>
 					</span>
-					<span class="showcase__mockup-cta">GitHub</span>
 				</div>
+				<div class="showcase__body showcase__body--image">
+					<img
+						src="<?= $view->assetUrl('img/showcase/webifycms.webp'); ?>"
+						alt="Screenshot of the WebifyCMS homepage"
+						width="1440"
+						height="900"
+						loading="lazy"
+					>
+				</div>
+			</a>
 
-				<div class="showcase__mockup-hero">
-					<div class="showcase__mockup-badge">v0.1.0-alpha &mdash; open source</div>
-					<h3 class="showcase__mockup-title"><span style="color:var(--violet)">new</span> WebifyCMS<span style="color:var(--violet)">()</span></h3>
-					<p class="showcase__mockup-sub">The PHP CMS built the right way. A PHP application framework built on Clean Architecture and Domain-Driven Design.</p>
-					<div class="showcase__mockup-actions">
-						<span class="showcase__mockup-btn showcase__mockup-btn--solid">View on GitHub</span>
-						<span class="showcase__mockup-btn">$ install via installer</span>
-					</div>
+			<a href="https://mshifreen.com/" target="_blank" rel="noopener" class="showcase__card reveal">
+				<div class="showcase__browser-bar">
+					<span class="code-card__dot code-card__dot--r"></span>
+					<span class="code-card__dot code-card__dot--y"></span>
+					<span class="code-card__dot code-card__dot--g"></span>
+					<span class="showcase__url">mshifreen.com</span>
+					<span class="showcase__lock">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="12" height="12">
+							<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+							<path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+						</svg>
+					</span>
 				</div>
-			</div>
+				<div class="showcase__body showcase__body--image">
+					<img
+						src="<?= $view->assetUrl('img/showcase/mshifreen.webp'); ?>"
+						alt="Screenshot of the mshifreen.com homepage"
+						width="1440"
+						height="900"
+						loading="lazy"
+					>
+				</div>
+			</a>
 		</div>
 
 		<p class="showcase__footnote reveal">
