@@ -8,7 +8,7 @@ author: 1
 
 # WebifyCMS December Update — Theme Architecture Lands, Foundations Tighten
 
-It has been a quiet stretch on the blog since the [October update](/publishing/webifycms-october-update-infrastructure-underway), but the repositories have not been idle. This post is a grounded snapshot of where WebifyCMS stands, based on the latest work across the packages.
+It has been a quiet stretch on the publication since the [October update](/publishing/webifycms-october-update-infrastructure-underway), but the repositories have not been idle. This post is a grounded snapshot of where WebifyCMS stands, based on the latest work across the packages.
 
 The short version: the theme architecture is now real in `ext-base`, the app skeleton wires extensions and themes together, and `theme-canvas` has been reshaped around plain HTML templates. The end-to-end user and admin experience is still being assembled.
 
